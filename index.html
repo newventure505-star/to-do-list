@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">Today</p>
+          <h1>To-Do List</h1>
+        </div>
+        <button class="mode-toggle" id="modeToggle" type="button">
+          <span class="mode-toggle__icon">🌙</span>
+          <span class="mode-toggle__text">Dark mode</span>
+        </button>
+      </header>
+
+      <section class="card">
+        <form id="taskForm" class="task-form">
+          <label class="task-form__label" for="taskInput">Add a task</label>
+          <div class="task-form__row">
+            <input
+              id="taskInput"
+              name="task"
+              type="text"
+              placeholder="e.g. Finish design review"
+              autocomplete="off"
+              required
+            />
+            <button class="primary-btn" type="submit">Add</button>
+          </div>
+        </form>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </section>
+
+      <section class="legend">
+        <div class="legend__item">
+          <span class="legend__dot pending"></span>
+          <span>Pending</span>
+        </div>
+        <div class="legend__item">
+          <span class="legend__dot completed"></span>
+          <span>Completed</span>
+        </div>
+        <div class="legend__item">
+          <span class="legend__dot cancelled"></span>
+          <span>Cancelled</span>
+        </div>
+      </section>
+    </div>
+
+    <template id="taskTemplate">
+      <div class="task">
+        <div class="task__content">
+          <div class="task__status">●</div>
+          <p class="task__text"></p>
+        </div>
+        <div class="task__actions">
+          <button class="icon-btn complete" type="button" aria-label="Mark complete">
+            ✔
+          </button>
+          <button class="icon-btn cancel" type="button" aria-label="Mark cancelled">
+            ✖
+          </button>
+          <button class="ghost-btn undo" type="button">Undo</button>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
